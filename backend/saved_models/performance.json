@@ -1,0 +1,68 @@
+{
+  "trained_at": "2026-12-08 23:05:06",
+  "train_rows": 79454,
+  "test_rows": 19886,
+  "train_patients": 55989,
+  "test_patients": 13998,
+  "positive_rate": 0.1139,
+  "models": [
+    {
+      "model": "Naive Bayes",
+      "accuracy": 0.1312,
+      "precision": 0.1157,
+      "recall": 0.9847,
+      "f1": 0.207,
+      "roc_auc": 0.6237,
+      "specificity": 0.0202,
+      "confusion_matrix": [
+        [
+          355,
+          17241
+        ],
+        [
+          35,
+          2255
+        ]
+      ]
+    },
+    {
+      "model": "Decision Tree (Entropy)",
+      "accuracy": 0.6426,
+      "precision": 0.1719,
+      "recall": 0.5511,
+      "f1": 0.262,
+      "roc_auc": 0.6412,
+      "specificity": 0.6545,
+      "confusion_matrix": [
+        [
+          11516,
+          6080
+        ],
+        [
+          1028,
+          1262
+        ]
+      ]
+    },
+    {
+      "model": "Cost-Sensitive Decision Tree",
+      "accuracy": 0.872,
+      "precision": 0.3447,
+      "recall": 0.1236,
+      "f1": 0.1819,
+      "roc_auc": 0.6453,
+      "specificity": 0.9694,
+      "confusion_matrix": [
+        [
+          17058,
+          538
+        ],
+        [
+          2007,
+          283
+        ]
+      ]
+    }
+  ],
+  "triage_model": "Cost-Sensitive Decision Tree"
+}

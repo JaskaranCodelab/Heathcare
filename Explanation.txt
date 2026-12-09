@@ -1,0 +1,93 @@
+Let me explain everything from the beginning in simple terms. Your project is a website where a user enters patient information, and a Machine Learning model predicts whether that patient has a risk of being readmitted to the hospital within 30 days.
+
+You will create and run everything using **VS Code**.
+
+# **1. What will your project actually do?**
+
+Imagine a hospital discharges a patient. Hospital staff want to estimate whether that patient might return to the hospital within 30 days.
+
+Your application will work like this:
+
+**Step 1: Enter patient details**
+
+Age, gender, hospital stay, admission type, medical information, etc.
+
+**Step 2: Machine Learning model**
+
+Naive Bayes, Decision Tree, Voting Classifier, etc.
+
+**Step 3: Generate prediction**
+
+Calculate the estimated probability of readmission.
+
+Example only
+
+# **72/100**
+
+**High Risk**
+
+Estimated probability: 72%
+
+This result is an academic prediction, not a confirmed medical outcome.
+
+# **2. What are the different technologies doing?**
+
+You are using four main parts.
+
+| Technology   | What it does                            |
+| ------------ | --------------------------------------- |
+| React        | Creates the website users interact with |
+| Python       | Runs the machine learning code          |
+| FastAPI      | Connects the website to Python          |
+| Scikit-learn | Provides the ML algorithms              |
+
+Think of it this way:
+
+- React is the face of your project.
+- Python is the brain of your project.
+- FastAPI is the bridge connecting them.
+
+# **3. What are the five ML models?**
+
+Your project will compare five algorithms.
+
+**1. Naive Bayes**
+
+A classification algorithm that uses probability to predict whether a patient belongs to the readmission or non-readmission category.
+
+**2. Decision Tree – Gini**
+
+Makes decisions using questions and splits the data into branches.
+
+**3. Decision Tree – Entropy**
+
+Also creates decision branches but uses entropy and information gain to choose splits.
+
+**4. Voting Classifier**
+
+Combines multiple models and uses their predicted probabilities to make a final prediction.
+
+**5. Cost-Sensitive Decision Tree**
+
+Gives more importance to the readmitted class during training to try to reduce missed readmission cases.
+
+You will compare their performance and see which model performs better on your test data.
+
+# **4. What will the website contain?**
+
+Your application will have these pages:
+
+[Hospital Management System Dashboard by Nazar Becks on Dribbble](https://images.openai.com/static-rsc-4/b-t-IHmtX_j-pDg0yvZyoKU0yO-G4P0EJjszYPqultYMJAvNSVFCYqthFtSKBCwsrDF8HmmO3GxTCkIsDnxCZMFHpx9jOYPoh_r6htzVi1liWAX5dRJJHG7HNQTv3H-W7qoZmILS3y-asCFDBRrhwAGqm1YdMXMQ0QsPMMQUP_Y?purpose=inline)
+
+**1. Dashboard**
+
+Displays total patients, readmission statistics, graphs and project information.
+
+[Browse thousands of Patient Registration Form images for design inspiration | Dribbble](https://images.openai.com/static-rsc-4/EiCfeebEh2SrpJ3houRG47rRRWTNzB46aIzWPCVjlDpgXFdsEVeg66kcP0ako5NCtwvv26nr3BKOyZr0usJNGoq8ShMt45rdW9ltYDfUdYbL8zqCPQSQcKSCPqcmjdIsnveXmSgaSYJbfeu8lvMxgR_vtkOi998wO40WvR27ca0?purpose=inline)
+
+**2. Patient Prediction**
+
+User enters patient details, chooses an ML model and clicks Predict. The result appears on screen.
+
+[Personalised Therapy in Chronic Kidney Disease - Arcturis](https://images.openai.com/static-rsc-4/tUfzTu4UqGxW5hNTMyc3HV8Gn0JzPUpBIBlVhjWvq7MeEgXhnWu2e5D6P0lsp-n8TNZcdWV0ttELoVmJ7cOzgZ3TfLxFN8tPzCfkKhdNZGWnO1wgQY2jrHhtGIhpU9TV8Z9wTz9T5g4rNA-R5-Ek96G26rVIQC1v3WRxRakZVRQ?purpose=inline)
+

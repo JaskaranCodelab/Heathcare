@@ -1,0 +1,33 @@
+INFO:     127.0.0.1:60343 - "GET /api/models HTTP/1.1" 200 OK
+Training Naive Bayes...
+Training Decision Tree (Entropy)...
+Training Cost-Sensitive Decision Tree...
+INFO:     127.0.0.1:60348 - "POST /api/train HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60354 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60296 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60298 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60297 - "GET /api/dataset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60295 - "GET /api/dataset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61974 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62684 - "GET /api/demo-patient?level=Low HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54690 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56581 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62262 - "GET /api/demo-patient?level=Medium HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58475 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58480 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49414 - "GET /api/demo-patient?level=High HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54065 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63992 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50561 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52208 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52212 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54563 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59034 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63227 - "GET /api/demo-patient?level=Low HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64782 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57930 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63858 - "GET /api/demo-patient?level=High HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60234 - "POST /api/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60238 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61122 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62138 - "GET /health HTTP/1.1" 404 Not Found

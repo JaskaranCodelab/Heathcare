@@ -1,0 +1,205 @@
+HOW THIS PROJECT CODE WORKS (SIMPLE FLOW)
+==========================================
+
+This file explains the model code in very simple words.
+The main machine learning code is inside the backend/ml folder.
+
+
+1) FIRST WE LOAD THE DATA
+-------------------------
+File: data.py
+
+- We read the CSV file: backend/dataset/diabetic_data.csv
+- In the dataset, missing values are written as "?" so we treat "?" as empty.
+- We keep only rows where readmitted is NO, >30, or <30.
+- We remove patients who went to hospice or died, because they cannot come back.
+- We remove rows where gender is not Male or Female.
+
+Then we make the target (the answer we want to predict):
+- readmitted <30 days  -> 1  (this means patient came back within 30 days)
+- NO or >30            -> 0  (this means patient did not come back within 30 days)
+
+So now the computer has a simple yes/no type answer to learn.
+
+
+2) WE CHOOSE THE INPUT COLUMNS (FEATURES)
+-----------------------------------------
+File: data.py
+
+We use 19 columns that are known when patient leaves hospital.
+
+Text/category columns (11):
+race, gender, age, admission_type_id, discharge_disposition_id,
+admission_source_id, max_glu_serum, A1Cresult, insulin, change, diabetesMed
+
+Number columns (8):
+time_in_hospital, num_lab_procedures, num_procedures, num_medications,
+number_outpatient, number_emergency, number_inpatient, number_diagnoses
+
+We do NOT use patient id or encounter id for prediction.
+They are only for identification.
+
+
+3) WE SPLIT DATA INTO TRAIN AND TEST
+------------------------------------
+File: data.py
+
+- We do not split randomly by row.
+- We split by patient_nbr (patient ID).
+- 80% patients go to training.
+- 20% patients go to testing.
+
+Why?
+Because one patient can have more than one hospital visit.
+If same patient goes in both train and test, model can cheat.
+So we keep one patient in only one side.
+
+
+4) WE CLEAN AND PREPARE FEATURES
+--------------------------------
+File: data.py (prepare_features function)
+
+For number columns:
+- if value is missing, fill it with median value from training data.
+
+For text columns:
+- if value is missing, fill it with "Unknown".
+- convert text into 0/1 columns using one-hot encoding.
+  (example: gender_Male = 1 or 0, gender_Female = 1 or 0)
+
+Important point:
+- We learn median and column names from TRAINING data only.
+- Then we use same columns for TEST data.
+- This avoids data leakage.
+
+We also save:
+- columns.json      (final column order)
+- fill_values.json  (median values used for missing numbers)
+
+
+5) WE CREATE 3 MODELS
+---------------------
+File: models.py
+
+We use only 3 classification models:
+
+Model 1: Gaussian Naive Bayes
+- simple probability model
+- fast and easy baseline
+- code: GaussianNB()
+
+Model 2: Decision Tree (Entropy)
+- makes decision like a flowchart/tree
+- uses entropy (information gain) to split
+- code: DecisionTreeClassifier(criterion="entropy", max_depth=8, random_state=42)
+
+Model 3: Cost-Sensitive Decision Tree
+- also a decision tree
+- but it gives more importance to readmitted patients
+- class_weight={0:1, 1:3} means class 1 (readmitted) is 3 times more important
+- code: DecisionTreeClassifier(criterion="gini", max_depth=8, class_weight={0:1, 1:3}, random_state=42)
+
+This 3rd model is also used for triage list because it focuses more on risky patients.
+
+
+6) WE TRAIN ALL 3 MODELS
+------------------------
+File: models.py (train_all_models function)
+
+For each model we do same steps:
+- take the model
+- train it using X_train and y_train
+  (model.fit(X_train, y_train))
+- save the trained model as .joblib file in saved_models folder
+- test it on X_test and y_test
+- calculate result scores
+
+Saved model files:
+- naive_bayes.joblib
+- decision_tree_entropy.joblib
+- cost-sensitive_decision_tree.joblib
+
+
+7) WE CHECK MODEL RESULT (EVALUATION)
+-------------------------------------
+File: evaluation.py
+
+After testing, we calculate:
+- Accuracy   = how many total predictions were correct
+- Precision  = when model says "readmitted", how often it is correct
+- Recall     = out of real readmitted patients, how many model found
+- F1 score   = balance between precision and recall
+- ROC AUC    = overall model performance score
+- Specificity = how well model finds non-readmitted patients
+- Confusion Matrix = count of correct and wrong predictions
+
+We save all results in:
+- saved_models/performance.json
+
+We also make charts and triage files:
+- model_comparison.png
+- confusion_matrix.png
+- triage.csv
+- alert_analysis.json
+
+
+8) HOW PREDICTION WORKS FOR ONE PATIENT
+---------------------------------------
+File: prediction.py
+
+When user fills form on website and clicks predict:
+
+- frontend sends patient data + selected model name to backend API
+- backend opens the saved .joblib model file
+- backend loads columns.json and fill_values.json
+- backend prepares that one patient in same format as training
+  (same columns, same order, same missing value filling)
+- model gives probability of readmission
+
+Then we convert probability to score:
+- risk_score = probability * 100
+
+Risk category:
+- 0 to 29   = Low
+- 30 to 59  = Medium
+- 60 to 100 = High
+
+Backend returns:
+- risk score
+- risk category
+- probability
+- short explanation message
+
+
+9) HOW BACKEND CONNECTS EVERYTHING
+----------------------------------
+File: main.py
+
+main.py is the connector (API).
+It does not do ML math itself.
+
+It uses functions from ml folder:
+- /api/dashboard      -> shows dataset and model summary
+- /api/models         -> shows model names
+- /api/train          -> trains all 3 models
+- /api/predict        -> predicts one patient
+- /api/triage         -> shows high/medium/low risk patient list
+
+
+10) SIMPLE END TO END FLOW (ONE LINE)
+-------------------------------------
+CSV data
+  -> clean data
+  -> split by patient
+  -> prepare features
+  -> train 3 models
+  -> save models and results
+  -> user enters patient details
+  -> model predicts readmission risk (Low / Medium / High)
+
+
+SHORT MODEL SUMMARY
+-------------------
+1. Gaussian Naive Bayes          = simple probability baseline
+2. Decision Tree (Entropy)       = easy tree model
+3. Cost-Sensitive Decision Tree  = tree model that gives more weight to readmitted patients (used for triage)
